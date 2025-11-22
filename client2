@@ -1,0 +1,10 @@
+import socket
+s=socket.socket()
+host=socket.gethostname()
+port=1234
+s.connect((host,port))
+
+while True:
+    print((s.recv(1234)).decode())
+    messg="client=>"+input()
+    s.send(messg.encode())
